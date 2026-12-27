@@ -208,6 +208,7 @@ function git_deptype_restore() {
             # Clone
             mkdir -p "$outputPath"
             if ! git clone --recursive -c advice.detachedHead=false "$url" --branch "$targetbranch" "$outputPath"; then
+                rm -rf "$outputPath"
                 gitRestoreFail
                 return 1
             fi

@@ -20,6 +20,11 @@ The documentation should also be available locally under \`.polytool/docs\` if y
 }
 
 function restore_run() {
+    restore_call "$@"
+    return $?
+}
+
+function restore_call() {
     # Restore project
     local dirFriendly="${projectsDirFriendly["$LOCALPROJECTID"]}"
 
@@ -307,7 +312,7 @@ function restore_run() {
                         runLocalToProject "$loadedId" tasksDependenciesExecPrePrepare "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                         runLocalToProject "$loadedId" tasksDependenciesExecPreRun "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                         runLocalToProject "$loadedId" tasksDependenciesExecPreFinish "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
-                        restore_run | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
+                        restore_call | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                         runLocalToProject "$loadedId" tasksDependenciesExecPostPrepare "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                         runLocalToProject "$loadedId" tasksDependenciesExecPostRun "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                         runLocalToProject "$loadedId" tasksDependenciesExecPostFinish "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
@@ -433,7 +438,7 @@ function restore_run() {
                     runLocalToProject "$loadedId" tasksDependenciesExecPrePrepare "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPreRun "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPreFinish "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
-                    restore_run | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
+                    restore_call | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPostPrepare "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPostRun "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPostFinish "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
@@ -543,7 +548,7 @@ function restore_run() {
                     runLocalToProject "$loadedId" tasksDependenciesExecPrePrepare "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPreRun "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPreFinish "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
-                    restore_run | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
+                    restore_call | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g" | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPostPrepare "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPostRun "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
                     runLocalToProject "$loadedId" tasksDependenciesExecPostFinish "restore" false "$loadedId" "$LOCALPROJECT" | sed "s/^/>>> /g" | sed "s/^>>> >>>/>>>>>/g"  | sed "s/^>>> >>/>>>/g" | sed "s/^>>> >/>>>/g"
